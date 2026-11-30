@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("./assets/fonts/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./assets/fonts/instrument-serif-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./assets/fonts/instrument-serif-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-papel: #eeece5;
+  --color-papel-escuro: #e3e0d6;
+  --color-tinta: #0f1b2a;
+  --color-medio: #3b4655;
+  --color-suave: #5b6573;
+  --color-rotulo: #6f6b61;
+  --color-icone: #8b877d;
+
+  --color-primaria: #063862;
+  --color-primaria-escura: #05223a;
+  --color-primaria-clara: #e9eff6;
+  --color-primaria-media: #c9d8e8;
+  --color-marca: #059669;
+  --color-marca-clara: #e3f3ec;
+
+  --color-borda: #e6e2d8;
+  --color-borda-leve: #efece5;
+  --color-borda-botao: #d5d0c3;
+  --color-borda-campo: #a29d91;
+  --color-fundo: #f5f3ee;
+  --color-fundo-tabela: #faf9f6;
+
+  --color-sucesso: #047857;
+  --color-sucesso-texto: #065f46;
+  --color-sucesso-fundo: #e5f3ec;
+  --color-sucesso-borda: #b3dcc8;
+  --color-atencao: #b54708;
+  --color-atencao-texto: #8a3b07;
+  --color-atencao-fundo: #fdf5e6;
+  --color-atencao-borda: #efd398;
+  --color-atencao-etiqueta: #fbe9c4;
+  --color-erro: #b42318;
+  --color-erro-texto: #8f1d14;
+  --color-erro-fundo: #fdeeec;
+  --color-erro-borda: #f1c0b9;
+  --color-emprestado: #6e56cf;
+  --color-emprestado-texto: #4c3b8f;
+  --color-emprestado-fundo: #f0edfb;
+  --color-manutencao: #dc6803;
+
+  --shadow-folha: 0 1px 2px rgb(15 27 42 / 4%), 0 14px 36px -20px rgb(15 27 42 / 18%);
+  --shadow-cartao: 0 1px 2px rgb(15 27 42 / 5%);
+  --shadow-elevada: 0 1px 2px rgb(15 27 42 / 5%), 0 10px 24px -12px rgb(15 27 42 / 16%);
+  --shadow-flutuante: 0 1px 3px rgb(15 27 42 / 8%), 0 18px 44px -14px rgb(15 27 42 / 28%);
+  --shadow-botao: inset 0 -2px 0 rgb(0 0 0 / 18%);
+}
+
+@layer base {
+  body {
+    @apply bg-papel font-sans text-[15px] leading-normal text-pretty text-tinta antialiased;
+  }
+
+  ::selection {
+    @apply bg-primaria-media;
+  }
+}
+
+@utility botao {
+  @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility botao-primario {
+  @apply bg-primaria text-white shadow-botao hover:bg-primaria-escura;
+}
+
+@utility botao-secundario {
+  @apply border border-borda-botao bg-white text-tinta hover:border-borda-campo hover:bg-fundo;
+}
+
+@utility campo {
+  @apply h-11 w-full rounded-xl border border-borda-campo bg-white px-3.5 text-tinta placeholder:text-icone focus:border-primaria focus:outline-2 focus:outline-primaria/20;
+}
+
+@utility rotulo {
+  @apply mb-1.5 block text-sm font-semibold text-tinta;
+}
+
+@utility sobretitulo {
+  @apply font-mono text-[11px] font-medium tracking-[0.1em] text-rotulo uppercase;
+}
